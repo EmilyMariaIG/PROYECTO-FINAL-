@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Puzzle 6 Piezas</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f4f8; text-align: center; }
+        .banco { display: flex; justify-content: center; gap: 10px; margin: 20px; min-height: 80px; flex-wrap: wrap; }
+        .pieza { width: 80px; height: 80px; background: #118ab2; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 5px; cursor: grab; }
+        .tablero { display: grid; grid-template-columns: repeat(3, 85px); gap: 5px; justify-content: center; background: white; padding: 10px; border-radius: 10px; width: max-content; margin: 0 auto; border: 2px solid #ccc;}
+        .zona { width: 80px; height: 80px; background: #e2e8f0; border: 1px dashed #999; }
+    </style>
+</head>
+<body>
+    <h2>Ordena del 1 al 6</h2>
+    <div class="banco" id="b">
+        <div id="p5" class="pieza" draggable="true" ondragstart="drag(event)">5</div>
+        <div id="p1" class="pieza" draggable="true" ondragstart="drag(event)">1</div>
+        <div id="p6" class="pieza" draggable="true" ondragstart="drag(event)">6</div>
+        <div id="p2" class="pieza" draggable="true" ondragstart="drag(event)">2</div>
+        <div id="p4" class="pieza" draggable="true" ondragstart="drag(event)">4</div>
+        <div id="p3" class="pieza" draggable="true" ondragstart="drag(event)">3</div>
+    </div>
+    <div class="tablero">
+        <div class="zona" ondrop="drop(event, 'p1')" ondragover="allow(event)"></div>
+        <div class="zona" ondrop="drop(event, 'p2')" ondragover="allow(event)"></div>
+        <div class="zona" ondrop="drop(event, 'p3')" ondragover="allow(event)"></div>
+        <div class="zona" ondrop="drop(event, 'p4')" ondragover="allow(event)"></div>
+        <div class="zona" ondrop="drop(event, 'p5')" ondragover="allow(event)"></div>
+        <div class="zona" ondrop="drop(event, 'p6')" ondragover="allow(event)"></div>
+    </div>
+    <button onclick="location.reload()" style="margin-top:20px;">Reiniciar</button>
+    <br><a href="index.html">Volver</a>
+
+    <script>
+        function allow(e) { e.preventDefault(); }
+        function drag(e) { e.dataTransfer.setData("t", e.target.id); }
+        function drop(e, id) {
+            e.preventDefault();
+            let data = e.dataTransfer.getData("t");
+            if(data === id) { e.target.appendChild(document.getElementById(data)); }
+            else { alert("¡Casi! Pero esa no va ahí."); }
+        }
+    </script>
+</body>
+</html>

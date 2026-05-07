@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Atrapar Nivel Pro</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f4f8; text-align: center; }
+        #p { width: 400px; height: 350px; background: white; border: 3px solid #333; margin: 20px auto; position: relative; border-radius: 15px; overflow: hidden; }
+        #obj { width: 30px; height: 30px; background: #ef476f; border-radius: 50%; position: absolute; cursor: pointer; border: none; display:none; }
+    </style>
+</head>
+<body>
+    <h2>¡Nivel Rápido! 8 Segundos</h2>
+    <div id="stats">Puntos: <span id="pts">0</span> | Tiempo: <span id="t">8</span></div>
+    <button onclick="start()" style="background:#06d6a0; color:white; padding:10px; border:none; border-radius:10px; cursor:pointer;">¡EMPEZAR!</button>
+    <div id="p"><button id="obj" onclick="hit()"></button></div>
+    <a href="index.html">Volver</a>
+
+    <script>
+        let p = 0, s = 8, timer, move;
+        function start() {
+            p = 0; s = 8;
+            document.getElementById('pts').innerText = p;
+            document.getElementById('obj').style.display = 'block';
+            timer = setInterval(() => {
+                s--; document.getElementById('t').innerText = s;
+                if(s<=0) { clearInterval(timer); clearInterval(move); alert("Puntos: " + p); location.reload(); }
+            }, 1000);
+            move = setInterval(go, 600); // Se mueve más rápido
+        }
+        function go() {
+            const o = document.getElementById('obj'), pan = document.getElementById('p');
+            o.style.left = Math.random() * (pan.clientWidth - 30) + "px";
+            o.style.top = Math.random() * (pan.clientHeight - 30) + "px";
+        }
+        function hit() { p++; document.getElementById('pts').innerText = p; go(); }
+    </script>
+</body>
+</html>

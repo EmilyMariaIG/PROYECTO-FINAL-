@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Jardín de Juegos</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+            background: linear-gradient(#87CEEB 0%, #E0F7FA 100%); /* Cielo azul claro */
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #2E7D32;
+            text-shadow: 2px 2px #fff;
+            font-size: 3rem;
+            z-index: 20;
+        }
+
+        /* PASTO Y DECORACIÓN */
+        .pasto {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: #4CAF50;
+            border-top: 10px solid #388E3C;
+            z-index: 5;
+        }
+
+        /* ABEJAS VOLADORAS */
+        @keyframes volar {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -50px) rotate(10deg); }
+            50% { transform: translate(200px, 0px) rotate(-10deg); }
+            75% { transform: translate(100px, 50px) rotate(10deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .abeja {
+            position: absolute;
+            font-size: 2rem;
+            animation: volar 6s infinite ease-in-out;
+            z-index: 15;
+        }
+
+        /* ESTRUCTURA DE LA FLOR */
+        .escena {
+            position: relative;
+            width: 500px;
+            height: 550px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tallo {
+            position: absolute;
+            bottom: 0;
+            width: 20px;
+            height: 350px;
+            background: #66BB6A;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        .hoja {
+            position: absolute;
+            width: 60px;
+            height: 30px;
+            background: #66BB6A;
+            border-radius: 50px 0 50px 0;
+            bottom: 150px;
+            left: -45px;
+            transform: rotate(-20deg);
+        }
+
+        .hoja.derecha {
+            left: 5px;
+            border-radius: 0 50px 0 50px;
+            bottom: 180px;
+            transform: rotate(20deg);
+        }
+
+        .flor-container {
+            position: absolute;
+            top: 0;
+            width: 400px;
+            height: 400px;
+            z-index: 10;
+        }
+
+        .centro {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px; height: 100px;
+            background: #FDD835;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: inset -5px -5px 0px #FBC02D;
+            z-index: 11; font-weight: bold; color: #795548; border: 5px solid #FFF;
+        }
+
+        .petalo-wrapper {
+            position: absolute;
+            width: 90px; height: 140px;
+            top: 50%; left: 50%;
+            transform-origin: bottom center;
+        }
+
+        .petalo {
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            width: 100%; height: 100%; text-decoration: none; color: white; font-weight: bold;
+            border-radius: 50px; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding-bottom: 20px; box-sizing: border-box; border: 4px solid #fff;
+        }
+
+        .petalo:hover { transform: translateY(-15px) scale(1.1); filter: saturate(1.5); }
+
+        /* Posiciones */
+        .p1 { transform: translate(-50%, -100%) rotate(0deg) translateY(-50px); }
+        .p2 { transform: translate(-50%, -100%) rotate(72deg) translateY(-50px); }
+        .p3 { transform: translate(-50%, -100%) rotate(144deg) translateY(-50px); }
+        .p4 { transform: translate(-50%, -100%) rotate(216deg) translateY(-50px); }
+        .p5 { transform: translate(-50%, -100%) rotate(288deg) translateY(-50px); }
+
+        /* Colores pastel brillantes */
+        .c1 { background-color: #FF8A80; }
+        .c2 { background-color: #81D4FA; }
+        .c3 { background-color: #A5D6A7; }
+        .c4 { background-color: #FFCC80; }
+        .c5 { background-color: #CE93D8; }
+
+        .texto-derecho { display: inline-block; transform: rotate(-180deg); }
+        .p2 .texto-derecho { transform: rotate(-72deg); }
+        .p3 .texto-derecho { transform: rotate(-144deg); }
+        .p4 .texto-derecho { transform: rotate(-216deg); }
+        .p5 .texto-derecho { transform: rotate(-288deg); }
+
+        .btn-reset {
+            position: absolute; bottom: 20px; right: 20px; z-index: 30;
+            padding: 10px 15px; background: #FFF; border: 3px solid #4CAF50;
+            border-radius: 20px; cursor: pointer; font-weight: bold; color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¡Mi Jardín de Juegos!</h1>
+
+    <div class="abeja" style="top: 15%; left: 10%;">🐝</div>
+    <div class="abeja" style="top: 40%; right: 15%; animation-delay: 2s;">🐝</div>
+
+    <div class="escena">
+        <!-- Tallo y hojas -->
+        <div class="tallo">
+            <div class="hoja"></div>
+            <div class="hoja derecha"></div>
+        </div>
+
+        <!-- Flor -->
+        <div class="flor-container">
+            <div class="petalo-wrapper p1">
+                <a href="sopa.html" class="petalo c1"><span>Sopa de<br>Letras</span></a>
+            </div>
+            <div class="petalo-wrapper p2">
+                <a href="crucigrama.html" class="petalo c2"><span class="texto-derecho">Cruci-<br>grama</span></a>
+            </div>
+            <div class="petalo-wrapper p3">
+                <a href="cuestionario.html" class="petalo c3"><span class="texto-derecho">Test<br>Amigos</span></a>
+            </div>
+            <div class="petalo-wrapper p4">
+                <a href="juego.html" class="petalo c4"><span class="texto-derecho">¡Atrapa!</span></a>
+            </div>
+            <div class="petalo-wrapper p5">
+                <a href="rompecabezas.html" class="petalo c5"><span class="texto-derecho">Rompe-<br>cabezas</span></a>
+            </div>
+            <div class="centro">JUGAR</div>
+        </div>
+    </div>
+
+    <div class="pasto"></div>
+    
+    <button class="btn-reset" onclick="resetTotal()">Borrar Récords 🗑️</button>
+
+    <script>
+        function resetTotal() {
+            if(confirm("¿Quieres borrar tus puntos y empezar de cero?")) {
+                localStorage.clear();
+                sessionStorage.clear();
+                document.cookie.split(";").forEach(function(c) { 
+                    document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+                });
+                alert("¡Todo listo para jugar de nuevo!");
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

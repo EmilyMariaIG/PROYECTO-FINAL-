@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Test: Gossip Girl</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f4f8; display: flex; justify-content: center; padding: 20px;}
+        .contenedor { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 600px; width: 100%;}
+        h2 { text-align: center; color: #ef476f; }
+        .pregunta { font-weight: bold; margin-top: 20px; color: #333; }
+        label { display: block; margin: 8px 0; background: #f9f9f9; padding: 10px; border-radius: 5px; cursor: pointer; }
+        .botones { display: flex; gap: 10px; margin-top: 20px; }
+        button { flex: 1; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; color: white; cursor: pointer; }
+        .btn-enviar { background: #9d4edd; }
+        .btn-reiniciar { background: #ee9b00; }
+        .volver { display: block; text-align: center; margin-top: 20px; text-decoration: none; color: #333; font-weight: bold;}
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>¿Qué personaje de Gossip Girl eres?</h2>
+        <form id="testForm">
+            <div class="pregunta">1. ¿Qué haces si alguien te traiciona?</div>
+            <label><input type="radio" name="p1" value="Blair" required> Planeo una venganza detallada.</label>
+            <label><input type="radio" name="p1" value="Serena"> Me alejo y busco nuevos amigos.</label>
+            <label><input type="radio" name="p1" value="Dan"> Escribo sobre ello.</label>
+            <label><input type="radio" name="p1" value="Chuck"> Destruyo su vida financiera.</label>
+
+            <div class="pregunta">2. Tu lugar favorito para estar es...</div>
+            <label><input type="radio" name="p2" value="Blair" required> Las escaleras del MET.</label>
+            <label><input type="radio" name="p2" value="Serena"> Una fiesta de gala.</label>
+            <label><input type="radio" name="p2" value="Dan"> Una cafetería en Brooklyn.</label>
+            <label><input type="radio" name="p2" value="Chuck"> Mi propia suite de hotel.</label>
+
+            <div class="pregunta">3. ¿Cómo es tu estilo al vestir?</div>
+            <label><input type="radio" name="p3" value="Blair" required> Clásico, elegante y con diademas.</label>
+            <label><input type="radio" name="p3" value="Serena"> Bohemio chic, marcando tendencia.</label>
+            <label><input type="radio" name="p3" value="Dan"> Casual, camisas a cuadros.</label>
+            <label><input type="radio" name="p3" value="Chuck"> Trajes a la medida y bufandas.</label>
+
+            <div class="botones">
+                <button type="submit" class="btn-enviar">Ver Resultado</button>
+                <button type="button" class="btn-reiniciar" onclick="reiniciar()">Reiniciar</button>
+            </div>
+        </form>
+        <a href="index.html" class="volver">Volver a la Flor</a>
+    </div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const counts = { Blair: 0, Serena: 0, Dan: 0, Chuck: 0 };
+            
+            for(let value of formData.values()) {
+                counts[value]++;
+            }
+
+            const resultado = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+
+            Swal.fire({
+                title: `¡Eres ${resultado}!`,
+                text: "XOXO, Gossip Girl.",
+                icon: 'success',
+                confirmButtonColor: '#9d4edd'
+            });
+        });
+
+        function reiniciar() {
+            document.getElementById('testForm').reset();
+        }
+    </script>
+</body>
+</html>

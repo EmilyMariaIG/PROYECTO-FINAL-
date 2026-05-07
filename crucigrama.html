@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crucigrama del Jardín</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', sans-serif;
+            background-color: #e0f7fa;
+            text-align: center;
+            color: #2e7d32;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            display: inline-block;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 5px solid #81c784;
+        }
+
+        /* Rejilla de 5x5 para que quepan las palabras cruzadas */
+        .crucigrama {
+            display: grid;
+            grid-template-columns: repeat(5, 55px);
+            grid-template-rows: repeat(4, 55px);
+            gap: 8px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .vacia { background: transparent; }
+
+        input {
+            width: 55px;
+            height: 55px;
+            font-size: 26px;
+            text-align: center;
+            text-transform: uppercase;
+            border: 3px solid #ced4da;
+            border-radius: 12px;
+            font-weight: bold;
+            font-family: inherit;
+            transition: all 0.2s;
+            background-color: #fff;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4caf50;
+            background-color: #f1f8e9;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Colores para las pistas */
+        .h-flor { border-color: #ff8a80; }
+        .v-luna { border-color: #81d4fa; }
+        .h-azul { border-color: #9d4edd; }
+
+        .pistas {
+            text-align: left;
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #4caf50;
+        }
+
+        .botones { margin-top: 20px; }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-verificar { background: #4caf50; }
+        .btn-verificar:hover { background: #388e3c; }
+        .btn-reiniciar { background: #ffa000; }
+        
+        .volver {
+            display: block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #0288d1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>🌸 Crucigrama Mágico 🌸</h2>
+        <p>Escribe las letras y el cursor saltará solo.</p>
+
+        <div class="crucigrama">
+            <!-- FILA 1: F L O R -->
+            <input type="text" maxlength="1" id="c1" class="h-flor" data-next="c2">
+            <input type="text" maxlength="1" id="c2" class="h-flor" data-next="c3">
+            <input type="text" maxlength="1" id="c3" class="h-flor" data-next="c4">
+            <input type="text" maxlength="1" id="c4" class="h-flor" data-next="c5">
+            <div class="vacia"></div>
+
+            <!-- FILA 2: Espacio, U, Espacio, Espacio, Espacio -->
+            <div class="vacia"></div>
+            <input type="text" maxlength="1" id="c5" class="v-luna" data-next="c6">
+            <div class="vacia"></div><div class="vacia"></div><div class="vacia"></div>
+
+            <!-- FILA 3: Espacio, N, Espacio, Espacio, Espacio -->
+            <div class="vacia"></div>
+            <input type="text" maxlength="1" id="c6" class="v-luna" data-next="c7">
+            <div class="vacia"></div><div class="vacia"></div><div class="vacia"></div>
+
+            <!-- FILA 4: Espacio, A, Z, U, L -->
+            <div class="vacia"></div>
+            <input type="text" maxlength="1" id="c7" class="h-azul" data-next="c8">
+            <input type="text" maxlength="1" id="c8" class="h-azul" data-next="c9">
+            <input type="text" maxlength="1" id="c9" class="h-azul" data-next="c10">
+            <input type="text" maxlength="1" id="c10" class="h-azul">
+        </div>
+
+        <div class="pistas">
+            <p>🌸 <b>Horizontal 1:</b> Tiene pétalos y huele rico.</p>
+            <p>🌙 <b>Vertical:</b> Sale de noche y brilla en el cielo.</p>
+            <p>🎨 <b>Horizontal 2:</b> El color del cielo y del mar.</p>
+        </div>
+
+        <div class="botones">
+            <button class="btn-verificar" onclick="verificar()">¿Terminé? ✅</button>
+            <button class="btn-reiniciar" onclick="reiniciar()">Reiniciar 🔄</button>
+        </div>
+
+        <a href="index.html" class="volver">⬅️ Volver al Jardín</a>
+    </div>
+
+    <script>
+        // Función para el salto automático de cursor
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', function() {
+                // Guardar en Session Storage al escribir
+                sessionStorage.setItem(this.id, this.value.toUpperCase());
+
+                // Saltar al siguiente
+                if (this.value.length >= 1) {
+                    const nextId = this.getAttribute('data-next');
+                    if (nextId) {
+                        document.getElementById(nextId).focus();
+                    }
+                }
+            });
+
+            // Permitir borrar y regresar con Backspace
+            input.addEventListener('keydown', function(e) {
+                if (e.key === "Backspace" && this.value === "") {
+                    // Lógica para regresar (opcional pero recomendada)
+                    const inputs = Array.from(document.querySelectorAll('input'));
+                    const index = inputs.indexOf(this);
+                    if (index > 0) inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Cargar progreso guardado
+        window.onload = function() {
+            document.querySelectorAll('input').forEach(input => {
+                input.value = sessionStorage.getItem(input.id) || '';
+            });
+        };
+
+        function verificar() {
+            const solucion = {
+                c1:'F', c2:'L', c3:'O', c4:'R',
+                c5:'U', c6:'N', c7:'A',
+                c8:'Z', c9:'U', c10:'L'
+            };
+
+            let todoCorrecto = true;
+            for (let id in solucion) {
+                if (document.getElementById(id).value.toUpperCase() !== solucion[id]) {
+                    todoCorrecto = false;
+                    break;
+                }
+            }
+
+            if (todoCorrecto) {
+                alert("¡LO LOGRASTE! Eres un experto en crucigramas. 🌟✨");
+            } else {
+                alert("Mmm... todavía hay letras que no encajan. ¡Sigue revisando! 🧐");
+            }
+        }
+
+        function reiniciar() {
+            document.querySelectorAll('input').forEach(input => {
+                input.value = '';
+                sessionStorage.removeItem(input.id);
+            });
+            document.getElementById('c1').focus();
+        }
+    </script>
+</body>
+</html>
